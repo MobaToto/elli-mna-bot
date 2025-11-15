@@ -4,22 +4,42 @@ Elli ist ein moderner, browser-basierter Chatbot, der speziell für die Datenrec
 
 ## Features
 
-- 🤖 **Intelligenter Chatbot**: Moderne, benutzerfreundliche Chat-Oberfläche
+- 🤖 **Intelligenter Chatbot**: Moderne, benutzerfreundliche Chat-Oberfläche mit 3-Spalten-Layout
 - 🔗 **MS Dynamics 365 Integration**: Direkte Verbindung zum Dataverse für CRM-Daten
 - 🌐 **Web-Recherche**: Automatische Recherche von Firmen und Kontakten im Internet
 - 📊 **Investoren-Suche**: Identifizierung strategischer Investoren für Zielunternehmen
 - 🧠 **Lernfähigkeit**: Elli lernt aus erlernten und vorgegebenen Prompt-Vorschlägen
 - 💾 **CRM-Anreicherung**: Automatischer Import recherchierter Daten ins CRM
+- 🗄️ **Orbis Integration**: Professionelle Unternehmensdatenbank von Bureau van Dijk
+- 🎨 **Branding**: Logo und Banner Upload für vollständige Anpassung
+
+## Layout
+
+Elli verwendet ein modernes 3-Spalten-Layout:
+
+- **Linke Spalte**: Haupt-Prompt-Vorschläge (bleiben immer sichtbar)
+- **Mittlere Spalte**: Spezifische Fragen zu den ausgewählten Prompts
+- **Rechte Spalte**: Chat-Interface mit Agent-Konversation
 
 ## Technologie-Stack
 
-- **Frontend**: React 18 + TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **API Client**: Axios
+### Frontend
+- **React 18** + **TypeScript**
+- **Vite** (Build Tool)
+- **Tailwind CSS** (Styling)
+- **Lucide React** (Icons)
+- **Axios** (API Client)
+
+### Backend
+- **Express.js** + **TypeScript**
+- **OpenAI API** (AI-Integration)
+- **MS Dynamics 365** (CRM-Integration)
+- **Orbis API** (Unternehmensdatenbank)
+- **Google Custom Search** (Web-Recherche)
 
 ## Installation
+
+### Frontend
 
 ```bash
 # Dependencies installieren
@@ -32,58 +52,94 @@ npm run dev
 npm run build
 ```
 
-## Projektstruktur
+### Backend
 
-```
-elli-ai/
-├── src/
-│   ├── components/          # React Komponenten
-│   │   ├── ChatInterface.tsx
-│   │   ├── MessageList.tsx
-│   │   ├── PromptSuggestions.tsx
-│   │   ├── Sidebar.tsx
-│   │   └── Header.tsx
-│   ├── services/           # Service Layer
-│   │   ├── api.ts          # API Client
-│   │   ├── dynamics365.ts  # MS Dynamics Integration
-│   │   ├── webCrawler.ts   # Web-Recherche Service
-│   │   └── promptLearning.ts # Prompt Learning System
-│   ├── types/              # TypeScript Definitionen
-│   ├── App.tsx             # Hauptkomponente
-│   └── main.tsx            # Entry Point
-├── package.json
-└── README.md
+```bash
+cd server
+
+# Dependencies installieren
+npm install
+
+# Entwicklungsserver starten
+npm run dev
 ```
 
 ## Konfiguration
 
-### MS Dynamics 365 Verbindung
+### Umgebungsvariablen (Backend)
 
-Die Verbindung zu Dynamics 365 wird über die `dynamics365.ts` Service-Datei konfiguriert. Für die Authentifizierung benötigen Sie:
+Erstellen Sie eine `.env` Datei im `server/` Verzeichnis:
 
-- Environment URL (z.B. `https://yourorg.crm.dynamics.com`)
-- Client ID (Azure App Registration)
-- Client Secret (für Service Principal)
-- Tenant ID
+```env
+PORT=3001
+OPENAI_API_KEY=your-openai-api-key
+OPENAI_MODEL=gpt-4o
 
-### Umgebungsvariablen
+# MS Dynamics 365
+DYNAMICS_ENVIRONMENT_URL=https://yourorg.crm.dynamics.com
+DYNAMICS_CLIENT_ID=your-client-id
+DYNAMICS_CLIENT_SECRET=your-client-secret
+DYNAMICS_TENANT_ID=your-tenant-id
 
-Erstellen Sie eine `.env` Datei:
+# Google Custom Search
+GOOGLE_SEARCH_API_KEY=your-google-api-key
+GOOGLE_SEARCH_ENGINE_ID=your-search-engine-id
+
+# Orbis (optional)
+ORBIS_API_TOKEN=your-orbis-api-token
+ORBIS_BASE_URL=https://api.bvdinfo.com/v1
+```
+
+### Frontend
+
+Erstellen Sie eine `.env` Datei im Root-Verzeichnis:
 
 ```env
 VITE_API_BASE_URL=http://localhost:3001/api
-VITE_DYNAMICS_ENVIRONMENT_URL=https://yourorg.crm.dynamics.com
-VITE_DYNAMICS_CLIENT_ID=your-client-id
-VITE_DYNAMICS_TENANT_ID=your-tenant-id
 ```
 
-## Nächste Schritte
+## Projektstruktur
 
-1. **Backend-API entwickeln**: Erstellen Sie eine Backend-API, die die Chat-Logik, AI-Integration und Datenverarbeitung übernimmt
-2. **MS Dynamics Authentifizierung**: Implementieren Sie OAuth 2.0 Flow für Dynamics 365
-3. **Web-Crawling**: Integrieren Sie Crawling-Lösungen für Firmen- und Kontaktrecherche
-4. **AI-Integration**: Verbinden Sie Elli mit einer AI-API (z.B. OpenAI, Azure OpenAI)
-5. **Datenvalidierung**: Implementieren Sie robuste Datenvalidierung und -bereinigung
+```
+elli-ai/
+├── src/                      # Frontend
+│   ├── components/
+│   │   ├── ChatInterface.tsx
+│   │   ├── MessageList.tsx
+│   │   ├── MainPrompts.tsx
+│   │   ├── SpecificQuestions.tsx
+│   │   ├── SettingsModal.tsx
+│   │   └── Header.tsx
+│   ├── services/
+│   │   └── api.ts
+│   └── App.tsx
+├── server/                    # Backend
+│   ├── src/
+│   │   ├── modules/          # Kernmodule
+│   │   ├── services/         # External Services
+│   │   ├── routes/           # API Routes
+│   │   └── config/           # Konfiguration
+│   └── .env
+├── public/
+│   └── assets/               # Logo & Banner Uploads
+└── README.md
+```
+
+## Externe Integrationen
+
+### MS Dynamics 365
+- OAuth 2.0 Client Credentials Flow
+- Dataverse Web API
+- Account und Contact Management
+
+### Orbis (Bureau van Dijk)
+- REST API Integration
+- Unternehmensdaten und Finanzinformationen
+- Eigentümerstruktur und Tochtergesellschaften
+
+### Google Custom Search
+- Erweiterte Web-Recherche
+- Firmen- und Kontaktrecherche
 
 ## Entwicklung
 
@@ -91,8 +147,8 @@ Das Projekt verwendet:
 - **TypeScript** für Type-Safety
 - **Tailwind CSS** für modernes Styling
 - **Vite** für schnelle Entwicklung und Builds
+- **Modulare Architektur** für einfache Erweiterung
 
 ## Lizenz
 
 Proprietär - Alle Rechte vorbehalten
-
