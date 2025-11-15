@@ -1,0 +1,57 @@
+<svg width="350" height="100" viewBox="0 0 350 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="redGradientFull" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DC2626;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#B91C1C;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#991B1B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7F1D1D;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="redGlowFull" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#DC2626;stop-opacity:0.9" />
+      <stop offset="50%" style="stop-color:#B91C1C;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#991B1B;stop-opacity:0.2" />
+    </radialGradient>
+    <filter id="glowFull">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Red Oval Background with concentric rings effect -->
+  <ellipse cx="60" cy="50" rx="55" ry="38" fill="url(#redGradientFull)" opacity="0.95"/>
+  <ellipse cx="60" cy="50" rx="55" ry="38" fill="url(#redGlowFull)" opacity="0.7"/>
+  <ellipse cx="60" cy="50" rx="50" ry="34" fill="none" stroke="#DC2626" stroke-width="1" opacity="0.4"/>
+  <ellipse cx="60" cy="50" rx="45" ry="30" fill="none" stroke="#DC2626" stroke-width="1" opacity="0.3"/>
+  <ellipse cx="60" cy="50" rx="55" ry="38" fill="none" stroke="#DC2626" stroke-width="2.5" filter="url(#glowFull)"/>
+  
+  <!-- Blocky/Pixelated ELLI Text -->
+  <g transform="translate(60, 50)">
+    <!-- E - Wide and blocky -->
+    <rect x="-28" y="-12" width="4" height="24" fill="white"/>
+    <rect x="-28" y="-12" width="20" height="4" fill="white"/>
+    <rect x="-28" y="-4" width="16" height="3" fill="white"/>
+    <rect x="-28" y="8" width="20" height="4" fill="white"/>
+    
+    <!-- L -->
+    <rect x="-4" y="-12" width="4" height="24" fill="white"/>
+    <rect x="-4" y="8" width="12" height="4" fill="white"/>
+    
+    <!-- L -->
+    <rect x="10" y="-12" width="4" height="24" fill="white"/>
+    <rect x="10" y="8" width="12" height="4" fill="white"/>
+    
+    <!-- I -->
+    <rect x="26" y="-12" width="4" height="24" fill="white"/>
+  </g>
+  
+  <!-- Grey Tag Box with rounded corners -->
+  <rect x="130" y="30" width="200" height="40" rx="8" fill="#374151" stroke="#6B7280" stroke-width="1.5"/>
+  <rect x="130" y="30" width="200" height="40" rx="8" fill="none" stroke="#4B5563" stroke-width="0.5" opacity="0.5"/>
+  
+  <!-- Text in Tag Box -->
+  <text x="230" y="50" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle" font-weight="700" letter-spacing="1.5">YOUR AI ASSISTANT</text>
+  <text x="230" y="65" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle" font-weight="700" letter-spacing="1.5">FOR M&amp;A PROFESSIONALS</text>
+</svg>
